@@ -1,5 +1,6 @@
 #include <dt-bindings/spmi/spmi.h>
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
+#include <dt-bindings/iio/qti_power_supply_iio.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 
 &spmi_bus {
@@ -187,6 +188,7 @@
 			compatible = "qcom,qpnp-smb2";
 			#address-cells = <1>;
 			#size-cells = <1>;
+			#io-channel-cells = <1>;
 
 			qcom,pmic-revid = <&pm660_revid>;
 
@@ -344,6 +346,36 @@
 						 <9000 3000>; /* 9V @ 3A */
 			qcom,no-usb3-dp-concurrency;
 			qcom,pd-20-source-only;
+
+			#io-channel-cells = <1>;
+			io-channels = <&pm660_charger PSY_IIO_PD_ACTIVE>,
+				      <&pm660_charger PSY_IIO_TYPEC_CC_ORIENTATION>,
+				      <&pm660_charger PSY_IIO_CONNECTOR_TYPE>,
+				      <&pm660_charger PSY_IIO_TYPEC_POWER_ROLE>,
+				      <&pm660_charger PSY_IIO_PD_USB_SUSPEND_SUPPORTED>,
+				      <&pm660_charger PSY_IIO_TYPEC_SRC_RP>,
+				      <&pm660_charger PSY_IIO_PD_IN_HARD_RESET>,
+				      <&pm660_charger PSY_IIO_PD_CURRENT_MAX>,
+				      <&pm660_charger PSY_IIO_PR_SWAP>,
+				      <&pm660_charger PSY_IIO_PD_VOLTAGE_MIN>,
+				      <&pm660_charger PSY_IIO_PD_VOLTAGE_MAX>,
+				      <&pm660_charger PSY_IIO_USB_REAL_TYPE>,
+				      <&pm660_charger PSY_IIO_TYPEC_MODE>,
+				      <&pm660_charger PSY_IIO_PE_START>;
+			io-channel-names = "pd_active",
+					   "typec_cc_orientation",
+					   "connector_type",
+					   "typec_power_role",
+					   "pd_usb_suspend_supported",
+					   "typec_src_rp",
+					   "pd_in_hard_reset",
+					   "pr_current_max",
+					   "pr_swap",
+					   "pd_voltage_min",
+					   "pd_voltage_max",
+					   "real_type",
+					   "typec_mode",
+					   "pe_start";
 		};
 
 		pm660_adc_tm: vadc@3400 {
