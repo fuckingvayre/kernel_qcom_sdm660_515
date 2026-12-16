@@ -1436,6 +1436,7 @@
 		no-sd;
 		no-sdio;
 		mmc-ddr-1_8v;
+		sdhci-caps-mask = <0x0 0x18080000>;
 		qcom,devfreq,freq-table = <50000000 200000000>;
 
 		qcom,msm-bus,name = "sdhc1";
