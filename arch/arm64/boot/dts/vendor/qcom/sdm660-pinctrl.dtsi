@@ -1,10 +1,13 @@
 &soc {
 	tlmm: pinctrl@03000000 {
 		compatible = "qcom,sdm660-pinctrl";
-		reg = <0x03000000 0xc00000>;
-		reg-names = "pinctrl", "spi_cfg";
+		reg = <0x03100000 0x400000>,
+		      <0x03500000 0x400000>,
+		      <0x03900000 0x400000>;
+		reg-names = "south", "center", "north";
 		interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
 		gpio-controller;
+		gpio-ranges = <&tlmm 0 0 114>;
 		#gpio-cells = <2>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
