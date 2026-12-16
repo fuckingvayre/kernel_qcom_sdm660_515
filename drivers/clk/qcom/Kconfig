@@ -487,6 +487,14 @@ config SDM_GPUCC_660
 	  Say Y if you want to support graphics controller devices and
 	  functionality such as 3D graphics
 
+config CLOCK_CPU_OSM_660
+	tristate "OSM CPU Clock Controller for SDM660"
+	depends on COMMON_CLK_QCOM
+	help
+	  Support for the OSM clock controller for SDM660.
+	  Operating State Manager (OSM) is a hardware engine used by some
+	  Qualcomm Technologies, Inc. SoCs to control CPU frequency and voltage.
+
 config QCS_TURING_404
 	tristate "QCS404 Turing Clock Controller"
 	help
