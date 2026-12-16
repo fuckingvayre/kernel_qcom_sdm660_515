@@ -189,12 +189,12 @@
 
 &sdhc_1 {
 	/* device core power supply */
-	vmmc-supply = <&pm660l_l4>;
+	vdd-supply = <&pm660l_l4>;
 	qcom,vdd-voltage-level = <2950000 2950000>;
 	qcom,vdd-current-level = <200 570000>;
 
 	/* device communication power supply */
-	vqmmc-supply = <&pm660_l8>;
+	vdd-io-supply = <&pm660_l8>;
 	qcom,vdd-io-always-on;
 	qcom,vdd-io-lpm-sup;
 	qcom,vdd-io-voltage-level = <1800000 1800000>;
