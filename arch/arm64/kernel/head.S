@@ -64,7 +64,11 @@
 	 */
 	efi_signature_nop			// special NOP to identity as PE/COFF executable
 	b	primary_entry			// branch to kernel start, magic
+#ifdef CONFIG_ARCH_SDM660
+	.quad	0x80000				// Image load offset for legacy QCOM ABL
+#else
 	.quad	0				// Image load offset from start of RAM, little-endian
+#endif
 	le64sym	_kernel_size_le			// Effective size of kernel image, little-endian
 	le64sym	_kernel_flags_le		// Informative flags, little-endian
 	.quad	0				// reserved
