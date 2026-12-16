@@ -1433,12 +1433,9 @@
 								384000000>;
 
 		non-removable;
-		supports-cqe;
 		no-sd;
 		no-sdio;
 		mmc-ddr-1_8v;
-		mmc-hs200-1_8v;
-		mmc-hs400-1_8v;
 		qcom,devfreq,freq-table = <50000000 200000000>;
 
 		qcom,msm-bus,name = "sdhc1";
@@ -1478,6 +1475,8 @@
 			 <&clock_gcc GCC_SDCC1_APPS_CLK>,
 			 <&clock_gcc GCC_SDCC1_ICE_CORE_CLK>;
 		clock-names = "iface", "core", "ice_core";
+		resets = <&clock_gcc GCC_SDCC1_BCR>;
+		reset-names = "core_reset";
 		qcom,ice-clk-rates = <300000000 75000000>;
 
 		status = "disabled";
