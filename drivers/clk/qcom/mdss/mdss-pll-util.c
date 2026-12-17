@@ -10,6 +10,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/vmalloc.h>
 #include <linux/memblock.h>
+#include <linux/of_reserved_mem.h>
 
 #include "mdss-pll.h"
 
@@ -375,7 +376,7 @@ static int mdss_pll_util_parse_dt_dfps_sub(struct platform_device *pdev,
 
 addr_err:
 	if (virt_add)
-		unmap_kernel_range(virt_add, (unsigned long) size);
+		vunmap_range(virt_add, virt_add + (unsigned long) size);
 ioremap_err:
 	if (area)
 		vfree(area->addr);
@@ -387,7 +388,7 @@ pnode_err:
 	if (pnode)
 		of_node_put(pnode);
 
-	dma_release_declared_memory(&pdev->dev);
+	of_reserved_mem_device_release(&pdev->dev);
 	return rc;
 }
 

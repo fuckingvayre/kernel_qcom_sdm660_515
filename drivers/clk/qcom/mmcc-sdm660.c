@@ -22,7 +22,6 @@
 #include "clk-rcg.h"
 #include "clk-regmap.h"
 #include "clk-regmap-divider.h"
-#include "clk-voter.h"
 #include "reset.h"
 #include "vdd-level-660.h"
 
