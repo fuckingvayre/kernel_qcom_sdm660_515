@@ -2986,5 +2986,5 @@
 	};
 };
 
-/* Milestone 2-4: #include "sdm660-mdss.dtsi" */
+#include "sdm660-mdss.dtsi"
 #include "sdm660-mdss-pll.dtsi"

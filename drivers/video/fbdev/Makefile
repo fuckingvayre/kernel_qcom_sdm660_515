@@ -133,3 +133,4 @@ obj-$(CONFIG_FB_SIMPLE)           += simplefb.o
 # the test framebuffer is last
 obj-$(CONFIG_FB_VIRTUAL)          += vfb.o
 obj-$(CONFIG_MDSS_PLL)		  += msm/
+obj-$(CONFIG_FB_MSM_MDSS)	  += msm/
