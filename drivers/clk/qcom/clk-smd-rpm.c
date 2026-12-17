@@ -1535,7 +1535,7 @@ static int rpm_smd_clk_probe(struct platform_device *pdev)
 	struct clk_hw **hw_clks;
 	const struct rpm_smd_clk_desc *desc;
 	int ret, i, is_holi, is_khaje, hw_clk_handoff = false, is_monaco, is_scuba;
-	int is_qcs404, is_trinket;
+	int is_qcs404, is_sdm660, is_trinket;
 
 	desc = of_device_get_match_data(&pdev->dev);
 	if (!desc)
@@ -1559,7 +1559,11 @@ static int rpm_smd_clk_probe(struct platform_device *pdev)
 	is_trinket = of_device_is_compatible(pdev->dev.of_node,
 						"qcom,rpmcc-trinket");
 
-	if (is_holi || is_khaje || is_monaco || is_scuba || is_qcs404 || is_trinket) {
+	is_sdm660 = of_device_is_compatible(pdev->dev.of_node,
+						"qcom,rpmcc-sdm660");
+
+	if (is_holi || is_khaje || is_monaco || is_scuba || is_qcs404 ||
+	    is_sdm660 || is_trinket) {
 		ret = clk_vote_bimc(&holi_bimc_clk.hw, INT_MAX);
 		if (ret < 0)
 			return ret;
@@ -1642,6 +1646,13 @@ static int rpm_smd_clk_probe(struct platform_device *pdev)
 		/* Hold an active set vote for the snoc_keepalive_a_clk */
 		clk_prepare_enable(msm8916_snoc_a_clk.hw.clk);
 		clk_set_rate(msm8916_snoc_a_clk.hw.clk, 19200000);
+	}
+
+	if (is_sdm660) {
+		/* Keep an active vote on CXO and CNOC_PERIPH */
+		clk_prepare_enable(sdm660_bi_tcxo_a.hw.clk);
+		clk_set_rate(msm8916_pcnoc_a_clk.hw.clk, 19200000);
+		clk_prepare_enable(msm8916_pcnoc_a_clk.hw.clk);
 	}
 
 	if (is_monaco) {

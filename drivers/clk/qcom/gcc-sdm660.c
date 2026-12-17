@@ -70,7 +70,7 @@ static const char * const gcc_parent_names_1[] = {
 };
 
 static const char * const gcc_parent_names_ao_1[] = {
-	"cxo_a",
+	"bi_tcxo_a",
 	"gpll0_ao_out_main",
 	"core_bi_pll_test_se",
 };
@@ -182,7 +182,7 @@ static struct clk_fixed_factor xo = {
 	.div = 1,
 	.hw.init = &(struct clk_init_data){
 		.name = "xo",
-		.parent_names = (const char *[]){ "cxo" },
+		.parent_names = (const char *[]){ "bi_tcxo" },
 		.num_parents = 1,
 		.ops = &clk_fixed_factor_ops,
 	},
@@ -213,7 +213,7 @@ static struct clk_alpha_pll gpll0_ao_out_main = {
 		.enable_mask = BIT(0),
 		.hw.init = &(struct clk_init_data){
 			.name = "gpll0_ao_out_main",
-			.parent_names = (const char *[]){ "cxo_a" },
+			.parent_names = (const char *[]){ "bi_tcxo_a" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
 		},
@@ -916,7 +916,7 @@ static struct clk_rcg2 sdcc1_apps_clk_src = {
 		.name = "sdcc1_apps_clk_src",
 		.parent_names = gcc_parent_names_7,
 		.num_parents = 5,
-		.ops = &clk_rcg2_ops,
+		.ops = &clk_rcg2_floor_ops,
 	},
 	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP3(
@@ -976,7 +976,7 @@ static struct clk_rcg2 sdcc2_apps_clk_src = {
 		.name = "sdcc2_apps_clk_src",
 		.parent_names = gcc_parent_names_8,
 		.num_parents = 5,
-		.ops = &clk_rcg2_ops,
+		.ops = &clk_rcg2_floor_ops,
 	},
 	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP3(
