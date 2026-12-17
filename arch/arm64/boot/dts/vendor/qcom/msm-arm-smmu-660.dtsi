@@ -193,6 +193,11 @@
 		#clock-cells = <1>;
 	};
 
+	dma_dev {
+		compatible = "qcom,iommu-dma";
+		memory-region = <&system_cma>;
+	};
+
 	iommu_test_device {
 		compatible = "iommu-debug-test";
 		/*
