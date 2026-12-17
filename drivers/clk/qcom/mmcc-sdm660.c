@@ -325,13 +325,15 @@ static struct clk_alpha_pll mmpll0_pll_out_main = {
 	.clkr = {
 		.enable_reg = 0x1f0,
 		.enable_mask = BIT(0),
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 404000000,
+						LOW, 808000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll0_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 404000000,
-						LOW, 808000000),
 		},
 	},
 };
@@ -342,13 +344,15 @@ static struct clk_alpha_pll mmpll6_pll_out_main =  {
 	.clkr = {
 		.enable_reg = 0x1f0,
 		.enable_mask = BIT(2),
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 540000000,
+						LOW_L1, 1080000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll6_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 540000000,
-						LOW_L1, 1080000000),
 		},
 	},
 };
@@ -371,12 +375,14 @@ static struct clk_alpha_pll mmpll10_pll_out_main = {
 	.offset = 0x190,
 	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_DEFAULT],
 	.clkr = {
+		.vdd_data = {
+			VDDA_FMAX_MAP1(LOWER, 576000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll10_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDDA_FMAX_MAP1(LOWER, 576000000),
 		},
 	},
 };
@@ -399,13 +405,15 @@ static struct clk_alpha_pll mmpll3_pll_out_main = {
 	.num_vco = ARRAY_SIZE(mmpll3_vco),
 	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_DEFAULT],
 	.clkr = {
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 441600000,
+						NOMINAL, 1036800000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll3_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_slew_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 441600000,
-						NOMINAL, 1036800000),
 		},
 	},
 };
@@ -424,13 +432,15 @@ static struct clk_alpha_pll mmpll4_pll_out_main = {
 	.num_vco = ARRAY_SIZE(vco),
 	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_DEFAULT],
 	.clkr = {
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 384000000,
+						LOW, 768000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll4_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 384000000,
-						LOW, 768000000),
 		},
 	},
 };
@@ -451,13 +461,15 @@ static struct clk_alpha_pll mmpll5_pll_out_main = {
 	.num_vco = ARRAY_SIZE(vco),
 	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_DEFAULT],
 	.clkr = {
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 421500000,
+						LOW, 825000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll5_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 421500000,
-						LOW, 825000000),
 		},
 	},
 };
@@ -476,13 +488,15 @@ static struct clk_alpha_pll mmpll7_pll_out_main = {
 	.num_vco = ARRAY_SIZE(vco),
 	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_DEFAULT],
 	.clkr = {
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 480000000,
+						LOW, 960000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll7_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 480000000,
-						LOW, 960000000),
 		},
 	},
 };
@@ -503,13 +517,15 @@ static struct clk_alpha_pll mmpll8_pll_out_main = {
 	.num_vco = ARRAY_SIZE(vco),
 	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_DEFAULT],
 	.clkr = {
+		.vdd_data = {
+			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 465000000,
+						LOW, 930000000),
+		},
 		.hw.init = &(struct clk_init_data){
 			.name = "mmpll8_pll_out_main",
 			.parent_names = (const char *[]){ "xo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_ops,
-			VDD_MMSS_PLL_DIG_FMAX_MAP2(LOWER, 465000000,
-						LOW, 930000000),
 		},
 	},
 };
@@ -528,15 +544,17 @@ static struct clk_rcg2 ahb_clk_src = {
 	.parent_map = mmcc_parent_map_10,
 	.freq_tbl = ftbl_ahb_clk_src,
 	.enable_safe_config = true,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 19200000,
+			LOW, 40000000,
+			NOMINAL, 80800000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "ahb_clk_src",
 		.parent_names = mmcc_parent_names_10,
 		.num_parents = 5,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 19200000,
-			LOW, 40000000,
-			NOMINAL, 80800000),
 	},
 };
 
@@ -545,16 +563,18 @@ static struct clk_rcg2 byte0_clk_src = {
 	.mnd_width = 0,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_1,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 131250000,
+			LOW, 210000000,
+			NOMINAL, 262500000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "byte0_clk_src",
 		.parent_names = mmcc_parent_names_1,
 		.num_parents = 4,
 		.ops = &clk_byte2_ops,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 131250000,
-			LOW, 210000000,
-			NOMINAL, 262500000),
 	},
 };
 
@@ -563,16 +583,18 @@ static struct clk_rcg2 byte1_clk_src = {
 	.mnd_width = 0,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_1,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 131250000,
+			LOW, 210000000,
+			NOMINAL, 262500000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "byte1_clk_src",
 		.parent_names = mmcc_parent_names_1,
 		.num_parents = 4,
 		.ops = &clk_byte2_ops,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 131250000,
-			LOW, 210000000,
-			NOMINAL, 262500000),
 	},
 };
 
@@ -595,15 +617,17 @@ static struct clk_rcg2 camss_gp0_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_4,
 	.freq_tbl = ftbl_camss_gp0_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 50000000,
+			LOW, 100000000,
+			NOMINAL, 200000000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "camss_gp0_clk_src",
 		.parent_names = mmcc_parent_names_4,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 50000000,
-			LOW, 100000000,
-			NOMINAL, 200000000),
 	},
 };
 
@@ -613,15 +637,17 @@ static struct clk_rcg2 camss_gp1_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_4,
 	.freq_tbl = ftbl_camss_gp0_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 50000000,
+			LOW, 100000000,
+			NOMINAL, 200000000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "camss_gp1_clk_src",
 		.parent_names = mmcc_parent_names_4,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 50000000,
-			LOW, 100000000,
-			NOMINAL, 200000000),
 	},
 };
 
@@ -638,15 +664,17 @@ static struct clk_rcg2 cci_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_4,
 	.freq_tbl = ftbl_cci_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 37500000,
+			LOW, 50000000,
+			NOMINAL, 100000000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "cci_clk_src",
 		.parent_names = mmcc_parent_names_4,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 37500000,
-			LOW, 50000000,
-			NOMINAL, 100000000),
 	},
 };
 
@@ -666,11 +694,7 @@ static struct clk_rcg2 cpp_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_11,
 	.freq_tbl = ftbl_cpp_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "cpp_clk_src",
-		.parent_names = mmcc_parent_names_11,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP6(
 			LOWER, 120000000,
 			LOW, 256000000,
@@ -678,6 +702,12 @@ static struct clk_rcg2 cpp_clk_src = {
 			NOMINAL, 480000000,
 			NOMINAL_L1, 540000000,
 			HIGH, 576000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "cpp_clk_src",
+		.parent_names = mmcc_parent_names_11,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -696,17 +726,19 @@ static struct clk_rcg2 csi0_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_0,
 	.freq_tbl = ftbl_csi0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "csi0_clk_src",
-		.parent_names = mmcc_parent_names_0,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 100000000,
 			LOW, 200000000,
 			LOW_L1, 310000000,
 			NOMINAL, 404000000,
 			NOMINAL_L1, 465000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "csi0_clk_src",
+		.parent_names = mmcc_parent_names_0,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -723,15 +755,17 @@ static struct clk_rcg2 csi0phytimer_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_2,
 	.freq_tbl = ftbl_csi0phytimer_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 100000000,
+			LOW, 200000000,
+			LOW_L1, 269333333),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "csi0phytimer_clk_src",
 		.parent_names = mmcc_parent_names_2,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 100000000,
-			LOW, 200000000,
-			LOW_L1, 269333333),
 	},
 };
 
@@ -741,17 +775,19 @@ static struct clk_rcg2 csi1_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_0,
 	.freq_tbl = ftbl_csi0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "csi1_clk_src",
-		.parent_names = mmcc_parent_names_0,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 100000000,
 			LOW, 200000000,
 			LOW_L1, 310000000,
 			NOMINAL, 404000000,
 			NOMINAL_L1, 465000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "csi1_clk_src",
+		.parent_names = mmcc_parent_names_0,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -761,15 +797,17 @@ static struct clk_rcg2 csi1phytimer_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_2,
 	.freq_tbl = ftbl_csi0phytimer_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 100000000,
+			LOW, 200000000,
+			LOW_L1, 269333333),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "csi1phytimer_clk_src",
 		.parent_names = mmcc_parent_names_2,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 100000000,
-			LOW, 200000000,
-			LOW_L1, 269333333),
 	},
 };
 
@@ -779,17 +817,19 @@ static struct clk_rcg2 csi2_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_0,
 	.freq_tbl = ftbl_csi0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "csi2_clk_src",
-		.parent_names = mmcc_parent_names_0,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 100000000,
 			LOW, 200000000,
 			LOW_L1, 310000000,
 			NOMINAL, 404000000,
 			NOMINAL_L1, 465000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "csi2_clk_src",
+		.parent_names = mmcc_parent_names_0,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -799,15 +839,17 @@ static struct clk_rcg2 csi2phytimer_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_2,
 	.freq_tbl = ftbl_csi0phytimer_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 100000000,
+			LOW, 200000000,
+			LOW_L1, 269333333),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "csi2phytimer_clk_src",
 		.parent_names = mmcc_parent_names_2,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 100000000,
-			LOW, 200000000,
-			LOW_L1, 269333333),
 	},
 };
 
@@ -817,17 +859,19 @@ static struct clk_rcg2 csi3_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_0,
 	.freq_tbl = ftbl_csi0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "csi3_clk_src",
-		.parent_names = mmcc_parent_names_0,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 100000000,
 			LOW, 200000000,
 			LOW_L1, 310000000,
 			NOMINAL, 404000000,
 			NOMINAL_L1, 465000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "csi3_clk_src",
+		.parent_names = mmcc_parent_names_0,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -845,16 +889,18 @@ static struct clk_rcg2 csiphy_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_0,
 	.freq_tbl = ftbl_csiphy_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "csiphy_clk_src",
-		.parent_names = mmcc_parent_names_0,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP4(
 			LOWER, 100000000,
 			LOW, 200000000,
 			LOW_L1, 269333333,
 			NOMINAL, 320000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "csiphy_clk_src",
+		.parent_names = mmcc_parent_names_0,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -869,13 +915,15 @@ static struct clk_rcg2 dp_aux_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_5,
 	.freq_tbl = ftbl_dp_aux_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP1(
+			LOWER, 19200000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "dp_aux_clk_src",
 		.parent_names = mmcc_parent_names_5,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP1(
-			LOWER, 19200000),
 	},
 };
 
@@ -892,15 +940,17 @@ static struct clk_rcg2 dp_crypto_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_6,
 	.freq_tbl = ftbl_dp_crypto_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 101250,
+			LOW, 168750,
+			NOMINAL, 337500),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "dp_crypto_clk_src",
 		.parent_names = mmcc_parent_names_6,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 101250,
-			LOW, 168750,
-			NOMINAL, 337500),
 	},
 };
 
@@ -916,14 +966,16 @@ static struct clk_rcg2 dp_gtc_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_5,
 	.freq_tbl = ftbl_dp_gtc_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP2(
+			LOWER, 40000000,
+			LOW, 60000000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "dp_gtc_clk_src",
 		.parent_names = mmcc_parent_names_5,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP2(
-			LOWER, 40000000,
-			LOW, 60000000),
 	},
 };
 
@@ -940,16 +992,18 @@ static struct clk_rcg2 dp_link_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_6,
 	.freq_tbl = ftbl_dp_link_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 162000,
+			LOW, 270000,
+			NOMINAL, 540000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "dp_link_clk_src",
 		.parent_names = mmcc_parent_names_6,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
 		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 162000,
-			LOW, 270000,
-			NOMINAL, 540000),
 	},
 };
 
@@ -958,17 +1012,24 @@ static struct clk_rcg2 dp_pixel_clk_src = {
 	.mnd_width = 16,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_6,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 154000,
+			LOW, 296740,
+			NOMINAL, 593470),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "dp_pixel_clk_src",
 		.parent_names = mmcc_parent_names_6,
 		.num_parents = 4,
 		.ops = &clk_dp_ops,
 		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 154000,
-			LOW, 296740,
-			NOMINAL, 593470),
 	},
+};
+
+static const struct freq_tbl ftbl_esc_clk_src[] = {
+	F(19200000, P_CXO, 1, 0, 0),
+	{ }
 };
 
 static struct clk_rcg2 esc0_clk_src = {
@@ -976,13 +1037,16 @@ static struct clk_rcg2 esc0_clk_src = {
 	.mnd_width = 0,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_1,
+	.freq_tbl = ftbl_esc_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP1(
+			LOWER, 19200000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "esc0_clk_src",
 		.parent_names = mmcc_parent_names_1,
 		.num_parents = 4,
-		.ops = &clk_esc_ops,
-		VDD_DIG_FMAX_MAP1(
-			LOWER, 19200000),
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -991,13 +1055,16 @@ static struct clk_rcg2 esc1_clk_src = {
 	.mnd_width = 0,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_1,
+	.freq_tbl = ftbl_esc_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP1(
+			LOWER, 19200000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "esc1_clk_src",
 		.parent_names = mmcc_parent_names_1,
 		.num_parents = 4,
-		.ops = &clk_esc_ops,
-		VDD_DIG_FMAX_MAP1(
-			LOWER, 19200000),
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1016,17 +1083,19 @@ static struct clk_rcg2 jpeg0_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_2,
 	.freq_tbl = ftbl_jpeg0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "jpeg0_clk_src",
-		.parent_names = mmcc_parent_names_2,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 66666667,
 			LOW, 133333333,
 			LOW_L1, 219428571,
 			NOMINAL, 320000000,
 			NOMINAL_L1, 480000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "jpeg0_clk_src",
+		.parent_names = mmcc_parent_names_2,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1050,14 +1119,16 @@ static struct clk_rcg2 mclk0_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_3,
 	.freq_tbl = ftbl_mclk0_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP2(
+			LOWER, 33333333,
+			LOW, 66666667),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "mclk0_clk_src",
 		.parent_names = mmcc_parent_names_3,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP2(
-			LOWER, 33333333,
-			LOW, 66666667),
 	},
 };
 
@@ -1067,14 +1138,16 @@ static struct clk_rcg2 mclk1_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_3,
 	.freq_tbl = ftbl_mclk0_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP2(
+			LOWER, 33333333,
+			LOW, 66666667),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "mclk1_clk_src",
 		.parent_names = mmcc_parent_names_3,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP2(
-			LOWER, 33333333,
-			LOW, 66666667),
 	},
 };
 
@@ -1084,14 +1157,16 @@ static struct clk_rcg2 mclk2_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_3,
 	.freq_tbl = ftbl_mclk0_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP2(
+			LOWER, 33333333,
+			LOW, 66666667),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "mclk2_clk_src",
 		.parent_names = mmcc_parent_names_3,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP2(
-			LOWER, 33333333,
-			LOW, 66666667),
 	},
 };
 
@@ -1101,14 +1176,16 @@ static struct clk_rcg2 mclk3_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_3,
 	.freq_tbl = ftbl_mclk0_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP2(
+			LOWER, 33333333,
+			LOW, 66666667),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "mclk3_clk_src",
 		.parent_names = mmcc_parent_names_3,
 		.num_parents = 8,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP2(
-			LOWER, 33333333,
-			LOW, 66666667),
 	},
 };
 
@@ -1130,17 +1207,19 @@ static struct clk_rcg2 mdp_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_7,
 	.freq_tbl = ftbl_mdp_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "mdp_clk_src",
-		.parent_names = mmcc_parent_names_7,
-		.num_parents = 7,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 171428571,
 			LOW, 275000000,
 			LOW_L1, 300000000,
 			NOMINAL, 330000000,
 			HIGH, 412500000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "mdp_clk_src",
+		.parent_names = mmcc_parent_names_7,
+		.num_parents = 7,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1149,16 +1228,18 @@ static struct clk_rcg2 pclk0_clk_src = {
 	.mnd_width = 8,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_8,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 175000000,
+			LOW, 280000000,
+			NOMINAL, 350000000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "pclk0_clk_src",
 		.parent_names = mmcc_parent_names_8,
 		.num_parents = 4,
 		.ops = &clk_pixel_ops,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 175000000,
-			LOW, 280000000,
-			NOMINAL, 350000000),
 	},
 };
 
@@ -1167,16 +1248,18 @@ static struct clk_rcg2 pclk1_clk_src = {
 	.mnd_width = 8,
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_8,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP3(
+			LOWER, 175000000,
+			LOW, 280000000,
+			NOMINAL, 350000000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "pclk1_clk_src",
 		.parent_names = mmcc_parent_names_8,
 		.num_parents = 4,
 		.ops = &clk_pixel_ops,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-		VDD_DIG_FMAX_MAP3(
-			LOWER, 175000000,
-			LOW, 280000000,
-			NOMINAL, 350000000),
 	},
 };
 
@@ -1195,17 +1278,19 @@ static struct clk_rcg2 rot_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_7,
 	.freq_tbl = ftbl_rot_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "rot_clk_src",
-		.parent_names = mmcc_parent_names_7,
-		.num_parents = 7,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP5(
 			LOWER, 171428571,
 			LOW, 275000000,
 			LOW_L1, 300000000,
 			NOMINAL, 330000000,
 			HIGH, 412500000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "rot_clk_src",
+		.parent_names = mmcc_parent_names_7,
+		.num_parents = 7,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1227,11 +1312,7 @@ static struct clk_rcg2 vfe0_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_9,
 	.freq_tbl = ftbl_vfe0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "vfe0_clk_src",
-		.parent_names = mmcc_parent_names_9,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP6(
 			LOWER, 120000000,
 			LOW, 256000000,
@@ -1239,6 +1320,12 @@ static struct clk_rcg2 vfe0_clk_src = {
 			NOMINAL, 480000000,
 			NOMINAL_L1, 540000000,
 			HIGH, 576000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "vfe0_clk_src",
+		.parent_names = mmcc_parent_names_9,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1248,11 +1335,7 @@ static struct clk_rcg2 vfe1_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_9,
 	.freq_tbl = ftbl_vfe0_clk_src,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "vfe1_clk_src",
-		.parent_names = mmcc_parent_names_9,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP6(
 			LOWER, 120000000,
 			LOW, 256000000,
@@ -1260,6 +1343,12 @@ static struct clk_rcg2 vfe1_clk_src = {
 			NOMINAL, 480000000,
 			NOMINAL_L1, 540000000,
 			HIGH, 576000000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "vfe1_clk_src",
+		.parent_names = mmcc_parent_names_9,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1280,11 +1369,7 @@ static struct clk_rcg2 video_core_clk_src = {
 	.parent_map = mmcc_parent_map_12,
 	.freq_tbl = ftbl_video_core_clk_src,
 	.flags = FORCE_ENABLE_RCG,
-	.clkr.hw.init = &(struct clk_init_data){
-		.name = "video_core_clk_src",
-		.parent_names = mmcc_parent_names_12,
-		.num_parents = 8,
-		.ops = &clk_rcg2_ops,
+	.clkr.vdd_data = {
 		VDD_DIG_FMAX_MAP6(
 			LOWER, 133333333,
 			LOW, 269333333,
@@ -1292,6 +1377,12 @@ static struct clk_rcg2 video_core_clk_src = {
 			NOMINAL, 404000000,
 			NOMINAL_L1, 441600000,
 			HIGH, 518400000),
+	},
+	.clkr.hw.init = &(struct clk_init_data){
+		.name = "video_core_clk_src",
+		.parent_names = mmcc_parent_names_12,
+		.num_parents = 8,
+		.ops = &clk_rcg2_ops,
 	},
 };
 
@@ -1301,13 +1392,15 @@ static struct clk_rcg2 vsync_clk_src = {
 	.hid_width = 5,
 	.parent_map = mmcc_parent_map_5,
 	.freq_tbl = ftbl_dp_aux_clk_src,
+	.clkr.vdd_data = {
+		VDD_DIG_FMAX_MAP1(
+			LOWER, 19200000),
+	},
 	.clkr.hw.init = &(struct clk_init_data){
 		.name = "vsync_clk_src",
 		.parent_names = mmcc_parent_names_5,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
-		VDD_DIG_FMAX_MAP1(
-			LOWER, 19200000),
 	},
 };
 
@@ -1322,7 +1415,7 @@ static struct clk_branch mmss_bimc_smmu_ahb_clk = {
 			.parent_names = (const char *[]){
 				"ahb_clk_src",
 			},
-			.flags = CLK_ENABLE_HAND_OFF,
+			.flags = CLK_IS_CRITICAL,
 			.num_parents = 1,
 			.ops = &clk_branch2_ops,
 		},
@@ -1337,7 +1430,7 @@ static struct clk_branch mmss_bimc_smmu_axi_clk = {
 		.enable_mask = BIT(0),
 		.hw.init = &(struct clk_init_data){
 			.name = "mmss_bimc_smmu_axi_clk",
-			.flags = CLK_ENABLE_HAND_OFF,
+			.flags = CLK_IS_CRITICAL,
 			.ops = &clk_branch2_ops,
 		},
 	},
@@ -2017,9 +2110,7 @@ static struct clk_branch mmss_camss_jpeg0_clk = {
 	},
 };
 
-static DEFINE_CLK_VOTER(mmss_camss_jpeg0_vote_clk, mmss_camss_jpeg0_clk, 0);
-static DEFINE_CLK_VOTER(mmss_camss_jpeg0_dma_vote_clk,
-					mmss_camss_jpeg0_clk, 0);
+/* JPEG0 voter clocks omitted in 5.15 (clk-voter is not present in 5.15 clk core) */
 
 static struct clk_branch mmss_camss_jpeg_ahb_clk = {
 	.halt_reg = 0x35b4,
@@ -2332,7 +2423,7 @@ static struct clk_branch mmss_mdss_ahb_clk = {
 			.parent_names = (const char *[]){
 				"ahb_clk_src",
 			},
-			.flags = CLK_ENABLE_HAND_OFF,
+			.flags = CLK_IS_CRITICAL,
 			.num_parents = 1,
 			.ops = &clk_branch2_ops,
 		},
@@ -2652,7 +2743,7 @@ static struct clk_branch mmss_mdss_mdp_clk = {
 				"mdp_clk_src",
 			},
 			.num_parents = 1,
-			.flags = CLK_SET_RATE_PARENT | CLK_ENABLE_HAND_OFF,
+			.flags = CLK_SET_RATE_PARENT | CLK_IS_CRITICAL,
 			.ops = &clk_branch2_ops,
 		},
 	},
@@ -2874,10 +2965,7 @@ static struct clk_branch mmss_video_subcore0_clk = {
 	},
 };
 
-struct clk_hw *mmcc_sdm660_hws[] = {
-	[MMSS_CAMSS_JPEG0_VOTE_CLK] = &mmss_camss_jpeg0_vote_clk.hw,
-	[MMSS_CAMSS_JPEG0_DMA_VOTE_CLK] = &mmss_camss_jpeg0_dma_vote_clk.hw,
-};
+/* mmcc_sdm660_hws omitted until JPEG0 voter clocks are needed */
 
 static struct clk_regmap *mmcc_660_clocks[] = {
 	[AHB_CLK_SRC] = &ahb_clk_src.clkr,
@@ -3032,8 +3120,6 @@ static const struct qcom_cc_desc mmcc_660_desc = {
 	.config = &mmcc_660_regmap_config,
 	.clks = mmcc_660_clocks,
 	.num_clks = ARRAY_SIZE(mmcc_660_clocks),
-	.hwclks = mmcc_sdm660_hws,
-	.num_hwclks = ARRAY_SIZE(mmcc_sdm660_hws),
 	.resets = mmcc_660_resets,
 	.num_resets = ARRAY_SIZE(mmcc_660_resets),
 };
