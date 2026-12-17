@@ -265,7 +265,7 @@
 		};
 
 		pm660l_lcdb: qpnp-lcdb@ec00 {
-			compatible = "qcom,qpnp-lcdb-regulator";
+			compatible = "qcom,lcdb-pm660";
 			#address-cells = <1>;
 			#size-cells = <1>;
 			reg = <0xec00 0x100>;
