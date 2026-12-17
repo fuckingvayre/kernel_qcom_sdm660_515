@@ -977,6 +977,8 @@ static const struct adc5_channels adc5_chans_rev2[ADC5_MAX_CHANNEL] = {
 					SCALE_HW_CALIB_THERM_100K_PULLUP)
 	[ADC5_GPIO2_100K_PU]	= ADC5_CHAN_TEMP("gpio2_100k_pu", 0,
 					SCALE_HW_CALIB_THERM_100K_PULLUP)
+	[ANA_IN]		= ADC5_CHAN_TEMP("drax_temp", 0,
+					SCALE_HW_CALIB_PMIC_THERM)
 };
 
 static int adc5_get_dt_channel_data(struct adc5_chip *adc,
