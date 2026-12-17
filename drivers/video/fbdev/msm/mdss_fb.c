@@ -1236,9 +1236,6 @@ static int mdss_fb_init_panel_modes(struct msm_fb_data_type *mfd,
 	return 0;
 }
 
-static bool allow_fb0;
-module_param(allow_fb0, bool, 0644);
-
 static int mdss_fb_probe(struct platform_device *pdev)
 {
 	struct msm_fb_data_type *mfd = NULL;
@@ -1246,12 +1243,6 @@ static int mdss_fb_probe(struct platform_device *pdev)
 	struct fb_info *fbi;
 	struct mdss_overlay_private *mdp5_data = NULL;
 	int rc;
-
-	if (!allow_fb0 && pdev->dev.of_node &&
-	    strstr(of_node_full_name(pdev->dev.of_node), "primary")) {
-		pr_info("mdss_fb_probe: deferring primary fb until allow_fb0=1\n");
-		return -ENODEV;
-	}
 
 	if (fbi_list_index >= MAX_FBI_LIST)
 		return -ENOMEM;
@@ -1697,7 +1688,6 @@ static struct platform_driver mdss_fb_driver = {
 		.name = "mdss_fb",
 		.of_match_table = mdss_fb_dt_match,
 		.pm = &mdss_fb_pm_ops,
-		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 };
 
