@@ -195,11 +195,31 @@
 			io-channels = <&pm660_rradc 8>,
 				      <&pm660_rradc 10>,
 				      <&pm660_rradc 3>,
-				      <&pm660_rradc 4>;
+				      <&pm660_rradc 4>,
+				      <&pm660_fg PSY_IIO_DEBUG_BATTERY>,
+				      <&pm660_fg PSY_IIO_CAPACITY>,
+				      <&pm660_fg PSY_IIO_VOLTAGE_NOW>,
+				      <&pm660_fg PSY_IIO_CURRENT_NOW>,
+				      <&pm660_fg PSY_IIO_CHARGE_FULL>,
+				      <&pm660_fg PSY_IIO_CHARGE_COUNTER>,
+				      <&pm660_fg PSY_IIO_CYCLE_COUNT>,
+				      <&pm660_fg PSY_IIO_CHARGE_FULL_DESIGN>,
+				      <&pm660_fg PSY_IIO_TIME_TO_FULL_NOW>,
+				      <&pm660_fg PSY_IIO_TEMP>;
 			io-channel-names = "charger_temp",
 					   "charger_temp_max",
 					   "usbin_i",
-					   "usbin_v";
+					   "usbin_v",
+					   "debug_battery",
+					   "capacity",
+					   "voltage_now",
+					   "current_now",
+					   "charge_full",
+					   "charge_counter",
+					   "cycle_count",
+					   "charge_full_design",
+					   "time_to_full_now",
+					   "temp";
 
 			qcom,wipower-max-uw = <5000000>;
 			dpdm-supply = <&qusb_phy0>;
@@ -399,14 +419,19 @@
 		};
 
 		pm660_fg: qpnp,fg {
-			compatible = "qcom,fg-gen3";
+			compatible = "qcom,pm660-fg-gen3";
 			#address-cells = <1>;
 			#size-cells = <1>;
+			#io-channel-cells = <1>;
 			qcom,pmic-revid = <&pm660_revid>;
 			io-channels = <&pm660_rradc 0>,
-				      <&pm660_rradc 7>;
+				      <&pm660_rradc 7>,
+				      <&pm660_charger PSY_IIO_CHARGE_QNOVO_ENABLE>,
+				      <&pm660_charger PSY_IIO_CHARGE_DONE>;
 			io-channel-names = "rradc_batt_id",
-					   "rradc_die_temp";
+					   "rradc_die_temp",
+					   "charge_qnovo_enable",
+					   "charge_done";
 			qcom,rradc-base = <0x4500>;
 			qcom,fg-esr-timer-awake = <96 96>;
 			qcom,fg-esr-timer-asleep = <256 256>;

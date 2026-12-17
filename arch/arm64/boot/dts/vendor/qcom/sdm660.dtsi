@@ -1436,6 +1436,8 @@
 		no-sd;
 		no-sdio;
 		mmc-ddr-1_8v;
+		mmc-hs200-1_8v;
+		mmc-hs400-1_8v;
 		sdhci-caps-mask = <0x0 0x18000000>;
 		qcom,devfreq,freq-table = <50000000 200000000>;
 
@@ -1498,18 +1500,25 @@
 	sdhc_2: sdhci@c084000 {
 		compatible = "qcom,sdhci-msm-v5";
 		reg = <0xc084000 0x1000>;
-		reg-names = "hc_mem";
+		reg-names = "hc";
 
 		interrupts = <GIC_SPI 125 IRQ_TYPE_LEVEL_HIGH>,
 				<GIC_SPI 221 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "hc_irq", "pwr_irq";
 
-		qcom,bus-width = <4>;
+		bus-width = <4>;
 		qcom,large-address-bus;
 
 		qcom,clk-rates = <400000 20000000 25000000 50000000 100000000
 								200000000>;
-		qcom,bus-speed-mode = "SDR12", "SDR25", "SDR50", "DDR50", "SDR104";
+		sd-uhs-sdr12;
+		sd-uhs-sdr25;
+		sd-uhs-sdr50;
+		sd-uhs-ddr50;
+		sd-uhs-sdr104;
+		no-sdio;
+		no-mmc;
+		sdhci-caps-mask = <0x0 0x18000000>;
 
 		qcom,msm-bus,name = "sdhc2";
 		qcom,msm-bus,num-cases = <8>;
@@ -1543,10 +1552,24 @@
 
 		qcom,devfreq,freq-table = <50000000 200000000>;
 		clocks = <&clock_gcc GCC_SDCC2_AHB_CLK>,
-			<&clock_gcc GCC_SDCC2_APPS_CLK>;
-		clock-names = "iface_clk", "core_clk";
+			<&clock_gcc GCC_SDCC2_APPS_CLK>,
+			<&clock_rpmcc RPM_SMD_AGGR2_NOC_CLK>,
+			<&clock_rpmcc RPM_SMD_XO_CLK_SRC>;
+		clock-names = "iface", "core", "bus", "xo";
+		resets = <&clock_gcc GCC_SDCC2_BCR>;
+		reset-names = "core_reset";
 
 		status = "disabled";
+
+		qos0 {
+			mask = <0xf0>;
+			vote = <44>;
+		};
+
+		qos1 {
+			mask = <0x0f>;
+			vote = <44>;
+		};
 	};
 
 	ipa_hw: qcom,ipa@14780000 {
