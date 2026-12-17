@@ -610,7 +610,7 @@
 		no-sd;
 		no-sdio;
 		mmc-ddr-1_8v;
-		sdhci-caps-mask = <0x0 0x18080000>;
+		sdhci-caps-mask = <0x0 0x18000000>;
 
 		qcom,ice-clk-rates = <300000000 75000000>;
 
