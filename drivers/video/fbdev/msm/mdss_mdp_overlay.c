@@ -6087,6 +6087,7 @@ static int mdss_mdp_overlay_handoff(struct msm_fb_data_type *mfd)
 	 * vsync interrupt needs on during continuous splash, this is
 	 * to initialize necessary ctl members here.
 	 */
+	pr_info("handoff: fb%d ctl_start...\n", mfd->index);
 	rc = mdss_mdp_ctl_start(ctl, true);
 	if (rc) {
 		pr_err("Failed to initialize ctl\n");
@@ -6096,6 +6097,7 @@ static int mdss_mdp_overlay_handoff(struct msm_fb_data_type *mfd)
 	ctl->clk_rate = mdss_mdp_get_clk_rate(MDSS_CLK_MDP_CORE, false);
 	pr_debug("Set the ctl clock rate to %d Hz\n", ctl->clk_rate);
 
+	pr_info("handoff: fb%d __mdss_mdp_ctl_handoff...\n", mfd->index);
 	rc = __mdss_mdp_ctl_handoff(mfd, ctl, mdata);
 	if (rc) {
 		pr_err("primary ctl handoff failed. rc=%d\n", rc);
@@ -6116,11 +6118,13 @@ static int mdss_mdp_overlay_handoff(struct msm_fb_data_type *mfd)
 		}
 	}
 
+	pr_info("handoff: fb%d smp_handoff...\n", mfd->index);
 	rc = mdss_mdp_smp_handoff(mdata);
 	if (rc)
 		pr_err("Failed to handoff smps\n");
 
 	mdp5_data->handoff = true;
+	pr_info("handoff: fb%d done rc=%d\n", mfd->index, rc);
 
 error:
 	if (rc && ctl) {
@@ -6608,6 +6612,7 @@ int mdss_mdp_overlay_init(struct msm_fb_data_type *mfd)
 	mfd->mdp_sync_pt_data.async_wait_fences = true;
 	mdp5_data->vsync_en = false;
 
+	pm_suspend_ignore_children(&mfd->pdev->dev, true);
 	pm_runtime_set_suspended(&mfd->pdev->dev);
 	pm_runtime_enable(&mfd->pdev->dev);
 

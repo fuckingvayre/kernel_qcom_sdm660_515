@@ -1322,14 +1322,17 @@ static int mdss_fb_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, mfd);
 
+	pr_info("mdss_fb_probe: fb%d register...\n", mfd->index);
 	rc = mdss_fb_register(mfd);
 	if (rc)
 		return rc;
 
 	mdss_fb_create_sysfs(mfd);
+	pr_info("mdss_fb_probe: fb%d send FB_REGISTERED...\n", mfd->index);
 	mdss_fb_send_panel_event(mfd, MDSS_EVENT_FB_REGISTERED, fbi);
 
 	if (mfd->mdp.init_fnc) {
+		pr_info("mdss_fb_probe: fb%d calling init_fnc...\n", mfd->index);
 		rc = mfd->mdp.init_fnc(mfd);
 		if (rc) {
 			pr_err("init_fnc failed\n");
@@ -1340,7 +1343,7 @@ static int mdss_fb_probe(struct platform_device *pdev)
 
 	rc = pm_runtime_set_active(mfd->fbi->dev);
 	if (rc < 0)
-		pr_err("pm_runtime: fail to set active.\n");
+		pr_err("pm_runtime: fail to set active (%d)\n", rc);
 	pm_runtime_enable(mfd->fbi->dev);
 
 	/* android supports only one lcd-backlight/lcd for now */
@@ -1352,6 +1355,7 @@ static int mdss_fb_probe(struct platform_device *pdev)
 		else
 			lcd_backlight_registered = 1;
 	}
+	pr_info("mdss_fb_probe: fb%d probe done\n", mfd->index);
 
 	mdss_fb_init_panel_modes(mfd, pdata);
 
@@ -1684,6 +1688,7 @@ static struct platform_driver mdss_fb_driver = {
 		.name = "mdss_fb",
 		.of_match_table = mdss_fb_dt_match,
 		.pm = &mdss_fb_pm_ops,
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 };
 
