@@ -40,7 +40,7 @@
 	};
 
 	firmware {
-		scm {
+		qcom_scm: scm {
 			compatible = "qcom,scm-msm8998", "qcom,scm";
 		};
 	};
