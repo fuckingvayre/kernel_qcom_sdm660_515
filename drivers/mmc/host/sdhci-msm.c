@@ -5549,11 +5549,15 @@ static __maybe_unused int sdhci_msm_runtime_resume(struct device *dev)
 			sdhci_msm_restore_sdr_dll_config(host);
 	}
 
-	if (!qos_req)
-		return 0;
-
-	sdhci_msm_vote_pmqos(msm_host->mmc,
-			msm_host->sdhci_qos->active_mask);
+	/*
+	 * PM QoS groups are optional in DT. Only the QoS vote depends on
+	 * them; ICE resume and clearing runtime_suspended must always run,
+	 * otherwise sdhci_irq() keeps returning IRQ_NONE and the IRQ gets
+	 * disabled as spurious ("nobody cared").
+	 */
+	if (qos_req)
+		sdhci_msm_vote_pmqos(msm_host->mmc,
+				msm_host->sdhci_qos->active_mask);
 
 	ret = sdhci_msm_ice_resume(msm_host);
 	if (ret)
