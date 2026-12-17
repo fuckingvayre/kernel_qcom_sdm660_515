@@ -25,6 +25,8 @@
 
 	aliases {
 		serial0 = &uartblsp1dm1;
+		mmc0 = &sdhc_1; /* SDC1 eMMC slot */
+		mmc1 = &sdhc_2; /* SDC2 for SD card */
 		sdhc1 = &sdhc_1; /* SDC1 eMMC slot */
 		sdhc2 = &sdhc_2; /* SDC2 for SD card */
 	};
@@ -1438,6 +1440,7 @@
 		mmc-ddr-1_8v;
 		mmc-hs200-1_8v;
 		mmc-hs400-1_8v;
+		mmc-hs400-enhanced-strobe;
 		sdhci-caps-mask = <0x0 0x18000000>;
 		qcom,devfreq,freq-table = <50000000 200000000>;
 
