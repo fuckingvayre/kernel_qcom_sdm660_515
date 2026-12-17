@@ -197,5 +197,6 @@
 #define GCC_USB_30_BCR				7
 #define GCC_USB_PHY_CFG_AHB2PHY_BCR		8
 #define GCC_SDCC1_BCR				9
+#define GCC_SDCC2_BCR				10
 
 #endif
