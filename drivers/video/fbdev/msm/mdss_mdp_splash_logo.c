@@ -12,6 +12,7 @@
 #include <linux/of_address.h>
 #include <linux/fb.h>
 #include <linux/dma-buf.h>
+#include <linux/dma-heap.h>
 
 #include "mdss_fb.h"
 #include "mdss_mdp.h"
@@ -39,7 +40,17 @@ static int mdss_mdp_splash_alloc_memory(struct msm_fb_data_type *mfd,
 	if (!mdata || sinfo->splash_buffer)
 		return -EINVAL;
 
-	sinfo->dma_buf = ion_alloc(size, ION_HEAP(ION_SYSTEM_HEAP_ID), 0);
+	{
+		struct dma_heap *heap = dma_heap_find("system");
+
+		if (IS_ERR_OR_NULL(heap))
+			sinfo->dma_buf = heap ? ERR_CAST(heap) : ERR_PTR(-ENODEV);
+		else {
+			sinfo->dma_buf = dma_heap_buffer_alloc(heap, size,
+					O_RDWR | O_CLOEXEC, 0);
+			dma_heap_put(heap);
+		}
+	}
 	if (IS_ERR_OR_NULL(sinfo->dma_buf)) {
 		pr_err("ion memory allocation failed\n");
 		rc = PTR_ERR_OR_ZERO(sinfo->dma_buf);

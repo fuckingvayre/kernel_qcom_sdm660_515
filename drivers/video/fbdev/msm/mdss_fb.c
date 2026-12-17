@@ -16,6 +16,7 @@
 #include <linux/device.h>
 #include <linux/dma-mapping.h>
 #include <linux/dma-buf.h>
+#include <linux/dma-heap.h>
 #include <linux/fb.h>
 #include <linux/init.h>
 #include <linux/ioport.h>
@@ -2198,8 +2199,17 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 	}
 
 	pr_debug("size for mmap = %zu\n", fb_size);
-	mfd->fbmem_buf = ion_alloc(fb_size,
-			ION_HEAP(ION_SYSTEM_HEAP_ID), 0);
+	{
+		struct dma_heap *heap = dma_heap_find("system");
+
+		if (IS_ERR_OR_NULL(heap))
+			mfd->fbmem_buf = heap ? ERR_CAST(heap) : ERR_PTR(-ENODEV);
+		else {
+			mfd->fbmem_buf = dma_heap_buffer_alloc(heap, fb_size,
+					O_RDWR | O_CLOEXEC, 0);
+			dma_heap_put(heap);
+		}
+	}
 	if (IS_ERR_OR_NULL(mfd->fbmem_buf)) {
 		pr_err("unable to alloc fbmem from ion - %ld\n",
 				PTR_ERR(mfd->fbmem_buf));
