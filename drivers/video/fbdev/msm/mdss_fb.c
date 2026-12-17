@@ -1236,6 +1236,9 @@ static int mdss_fb_init_panel_modes(struct msm_fb_data_type *mfd,
 	return 0;
 }
 
+static bool allow_fb0;
+module_param(allow_fb0, bool, 0644);
+
 static int mdss_fb_probe(struct platform_device *pdev)
 {
 	struct msm_fb_data_type *mfd = NULL;
@@ -1243,6 +1246,12 @@ static int mdss_fb_probe(struct platform_device *pdev)
 	struct fb_info *fbi;
 	struct mdss_overlay_private *mdp5_data = NULL;
 	int rc;
+
+	if (!allow_fb0 && pdev->dev.of_node &&
+	    strstr(of_node_full_name(pdev->dev.of_node), "primary")) {
+		pr_info("mdss_fb_probe: deferring primary fb until allow_fb0=1\n");
+		return -ENODEV;
+	}
 
 	if (fbi_list_index >= MAX_FBI_LIST)
 		return -ENOMEM;
@@ -1874,6 +1883,8 @@ static int mdss_fb_blank_blank(struct msm_fb_data_type *mfd,
 		return 0;
 
 	cur_power_state = mfd->panel_power_state;
+	pr_info("mdss_fb_blank_blank: fb%d %d -> %d\n",
+		mfd->index, cur_power_state, req_power_state);
 
 	pr_debug("Transitioning from %d --> %d\n", cur_power_state,
 		req_power_state);
@@ -1914,6 +1925,7 @@ static int mdss_fb_blank_blank(struct msm_fb_data_type *mfd,
 		mdss_fb_release_fences(mfd);
 	mfd->op_enable = true;
 	complete(&mfd->power_off_comp);
+	pr_info("mdss_fb_blank_blank: fb%d done ret=%d\n", mfd->index, ret);
 
 	return ret;
 }
@@ -1937,8 +1949,8 @@ static int mdss_fb_blank_unblank(struct msm_fb_data_type *mfd)
 	}
 
 	cur_power_state = mfd->panel_power_state;
-	pr_debug("Transitioning from %d --> %d\n", cur_power_state,
-		MDSS_PANEL_POWER_ON);
+	pr_info("mdss_fb_blank_unblank: fb%d %d -> %d\n",
+		mfd->index, cur_power_state, MDSS_PANEL_POWER_ON);
 
 	if (mdss_panel_is_power_on_interactive(cur_power_state)) {
 		pr_debug("No change in power state\n");
@@ -2003,6 +2015,7 @@ static int mdss_fb_blank_unblank(struct msm_fb_data_type *mfd)
 	}
 
 error:
+	pr_info("mdss_fb_blank_unblank: fb%d done ret=%d\n", mfd->index, ret);
 	return ret;
 }
 
@@ -2219,6 +2232,8 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 				PTR_ERR(mfd->fbmem_buf));
 		return PTR_ERR(mfd->fbmem_buf);
 	}
+	pr_info("mdss_fb_alloc_fb_ion_memory: fb%d alloc ok size=%zu\n",
+		mfd->index, fb_size);
 
 	if (mfd->mdp.fb_mem_get_iommu_domain) {
 		domain = mfd->mdp.fb_mem_get_iommu_domain();
@@ -2229,6 +2244,8 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 			rc = PTR_ERR(mfd->fb_attachment);
 			goto err_put;
 		}
+		pr_info("mdss_fb_alloc_fb_ion_memory: fb%d attach ok domain=%d\n",
+			mfd->index, domain);
 
 		mfd->fb_table = dma_buf_map_attachment(mfd->fb_attachment,
 				DMA_BIDIRECTIONAL);
@@ -2236,6 +2253,8 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 			rc = PTR_ERR(mfd->fb_table);
 			goto err_detach;
 		}
+		pr_info("mdss_fb_alloc_fb_ion_memory: fb%d map_attachment ok\n",
+			mfd->index);
 	} else if (mfd->panel.type == SPI_PANEL) {
 		mfd->fb_attachment = dma_buf_attach(mfd->fbmem_buf,
 				&mfd->pdev->dev);
@@ -2269,6 +2288,8 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 			goto err_unmap;
 		}
 		vaddr = map.vaddr;
+		pr_info("mdss_fb_alloc_fb_ion_memory: fb%d vmap ok\n",
+			mfd->index);
 	}
 	pr_debug("alloc 0x%zxB vaddr = %pK for fb%d\n", fb_size,
 			vaddr, mfd->index);
@@ -2324,6 +2345,8 @@ static int mdss_fb_fbmem_ion_mmap(struct fb_info *info,
 
 	req_size = vma->vm_end - vma->vm_start;
 	fb_size = mfd->fbi->fix.smem_len;
+	pr_info("mdss_fb_fbmem_ion_mmap: fb%d req=%zu fb_size=%zu\n",
+		mfd->index, req_size, fb_size);
 	if (req_size > fb_size) {
 		pr_warn("requested map is greater than framebuffer\n");
 		return -EOVERFLOW;
@@ -2331,6 +2354,8 @@ static int mdss_fb_fbmem_ion_mmap(struct fb_info *info,
 
 	mdss_fb_blank_blank(mfd, MDSS_PANEL_POWER_OFF);
 	mdss_fb_blank_unblank(mfd);
+	pr_info("mdss_fb_fbmem_ion_mmap: fb%d blank/unblank done\n",
+		mfd->index);
 
 	if (!mfd->fbi->screen_base) {
 		rc = mdss_fb_alloc_fb_ion_memory(mfd, fb_size);
@@ -2394,6 +2419,7 @@ static int mdss_fb_fbmem_ion_mmap(struct fb_info *info,
 		return -ENOMEM;
 	}
 
+	pr_info("mdss_fb_fbmem_ion_mmap: fb%d done rc=%d\n", mfd->index, rc);
 	return rc;
 }
 
@@ -2793,6 +2819,9 @@ static int mdss_fb_open(struct fb_info *info, int user)
 	int result;
 	struct task_struct *task = current->group_leader;
 
+	pr_info("mdss_fb_open: fb%d ref_cnt=%d comm=%s\n",
+		mfd->index, mfd->ref_cnt, task->comm);
+
 	if (mfd->shutdown_pending) {
 		pr_err_once("Shutdown pending. Aborting operation. Request from pid:%d name=%s\n",
 			current->tgid, task->comm);
@@ -2818,6 +2847,8 @@ static int mdss_fb_open(struct fb_info *info, int user)
 	if (!mfd->ref_cnt) {
 		result = mdss_fb_blank_sub(FB_BLANK_UNBLANK, info,
 					   mfd->op_enable);
+		pr_info("mdss_fb_open: fb%d blank_sub result=%d\n",
+			mfd->index, result);
 		if (result) {
 			pr_err("can't turn on fb%d! rc=%d\n", mfd->index,
 				result);
