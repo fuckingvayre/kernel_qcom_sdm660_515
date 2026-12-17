@@ -1572,6 +1572,7 @@ static int wled_get_max_avail_current(struct led_classdev *led_cdev,
 	}
 	i_bat_ma /= 1000;
 
+#ifdef POWER_SUPPLY_PROP_RESISTANCE
 	rc = get_property_from_fg(wled, POWER_SUPPLY_PROP_RESISTANCE,
 		&r_bat_mohms);
 	if (rc < 0) {
@@ -1579,6 +1580,9 @@ static int wled_get_max_avail_current(struct led_classdev *led_cdev,
 		return rc;
 	}
 	r_bat_mohms /= 1000;
+#else
+	r_bat_mohms = 0;
+#endif
 
 	pr_debug("ocv: %d i_bat: %d r_bat: %d\n", ocv_mv, i_bat_ma,
 		r_bat_mohms);
@@ -1668,7 +1672,10 @@ int wled_flash_led_prepare(struct led_trigger *trig, int options,
 		return -EINVAL;
 	}
 
-	led_cdev = trigger_to_lcdev(trig);
+	read_lock(&trig->leddev_list_lock);
+	led_cdev = list_first_entry_or_null(&trig->led_cdevs,
+					struct led_classdev, trig_list);
+	read_unlock(&trig->leddev_list_lock);
 	if (!led_cdev) {
 		pr_err("Invalid led_cdev in trigger %s\n", trig->name);
 		return -EINVAL;
@@ -1878,7 +1885,6 @@ static int wled_flash_device_register(struct wled *wled)
 	/* switch */
 	wled->switch_cdev.name = "wled_switch";
 	wled->switch_cdev.brightness_set = wled_switch_brightness_set;
-	wled->switch_cdev.flags |= LED_KEEP_TRIGGER;
 	rc = devm_led_classdev_register(&wled->pdev->dev, &wled->switch_cdev);
 	if (rc < 0)
 		return rc;
