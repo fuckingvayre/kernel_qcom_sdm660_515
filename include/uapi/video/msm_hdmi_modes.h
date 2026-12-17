@@ -31,26 +31,26 @@ enum msm_hdmi_s3d_mode {
 };
 
 struct msm_hdmi_mode_timing_info {
-	uint32_t	video_format;
-	uint32_t	active_h;
-	uint32_t	front_porch_h;
-	uint32_t	pulse_width_h;
-	uint32_t	back_porch_h;
-	uint32_t	active_low_h;
-	uint32_t	active_v;
-	uint32_t	front_porch_v;
-	uint32_t	pulse_width_v;
-	uint32_t	back_porch_v;
-	uint32_t	active_low_v;
+	__u32	video_format;
+	__u32	active_h;
+	__u32	front_porch_h;
+	__u32	pulse_width_h;
+	__u32	back_porch_h;
+	__u32	active_low_h;
+	__u32	active_v;
+	__u32	front_porch_v;
+	__u32	pulse_width_v;
+	__u32	back_porch_v;
+	__u32	active_low_v;
 	/* Must divide by 1000 to get the actual frequency in MHZ */
-	uint32_t	pixel_freq;
+	__u32	pixel_freq;
 	/* Must divide by 1000 to get the actual frequency in HZ */
-	uint32_t	refresh_rate;
-	uint32_t	interlaced;
-	uint32_t	supported;
+	__u32	refresh_rate;
+	__u32	interlaced;
+	__u32	supported;
 	enum aspect_ratio ar;
 	/* Flags indicating support for specific pixel formats */
-	uint32_t        pixel_formats;
+	__u32        pixel_formats;
 };
 
 #define MSM_HDMI_INIT_RES_PAGE          1
